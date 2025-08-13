@@ -1,6 +1,8 @@
 using System;
 using System.Windows.Forms;
 using Microsoft.Data.Sqlite;
+using System.Security.Cryptography;
+using System.Text;
 
 namespace InventoryManagementSystem;
 
@@ -12,58 +14,91 @@ public partial class LoginForm : Form
     private Button registerButton;
 
     public LoginForm()
-        {
-            Text = "Login";
-            Size = new System.Drawing.Size(300, 250);
-            FormBorderStyle = FormBorderStyle.FixedDialog;
-            StartPosition = FormStartPosition.CenterScreen;
-            MaximizeBox = false;
+    {
+        Text = "Login";
+        Size = new System.Drawing.Size(300, 250);
+        StartPosition = FormStartPosition.CenterScreen;
+        MaximizeBox = false;
 
-            // Set form colors
-            this.BackColor = ThemeColors.Background;
-            this.ForeColor = ThemeColors.Foreground;
+        this.BackColor = ThemeColors.Background;
+        this.ForeColor = ThemeColors.Foreground;
 
-            this.FormBorderStyle = FormBorderStyle.FixedDialog;
+        this.FormBorderStyle = FormBorderStyle.None;
+        this.Padding = new Padding(1);
 
-            usernameTextBox = new TextBox { Location = new System.Drawing.Point(50, 30), Width = 200 };
-            passwordTextBox = new TextBox { Location = new System.Drawing.Point(50, 70), Width = 200, PasswordChar = '*' };
-            loginButton = new Button { Text = "Login", Location = new System.Drawing.Point(50, 110), Width = 90 };
-            registerButton = new Button { Text = "Register", Location = new System.Drawing.Point(160, 110), Width = 90 };
+        Panel container = new Panel { Dock = DockStyle.Fill };
+        Controls.Add(container);
 
-            loginButton.Click += LoginButton_Click;
-            registerButton.Click += RegisterButton_Click;
+        Label usernameLabel = new Label { Text = "Username:", Width = 250, Dock = DockStyle.Top, TextAlign = System.Drawing.ContentAlignment.MiddleLeft };
+        usernameTextBox = new TextBox { Width = 250, Dock = DockStyle.Top };
+        Label passwordLabel = new Label { Text = "Password:", Width = 250, Dock = DockStyle.Top, TextAlign = System.Drawing.ContentAlignment.MiddleLeft };
+        passwordTextBox = new TextBox { Width = 250, Dock = DockStyle.Top, PasswordChar = '*' };
+        loginButton = new Button { Text = "Login", Width = 90, DialogResult = DialogResult.OK };
+        registerButton = new Button { Text = "Register", Width = 90, DialogResult = DialogResult.Cancel };
 
-            // Apply dark theme to controls
-            usernameTextBox.BackColor = ThemeColors.ControlBackground;
-            usernameTextBox.ForeColor = ThemeColors.ControlForeground;
-            passwordTextBox.BackColor = ThemeColors.ControlBackground;
-            passwordTextBox.ForeColor = ThemeColors.ControlForeground;
-            loginButton.BackColor = ThemeColors.Accent;
-            loginButton.ForeColor = ThemeColors.ControlForeground;
-            loginButton.FlatStyle = FlatStyle.Flat;
-            loginButton.FlatAppearance.BorderColor = ThemeColors.Accent;
-            registerButton.BackColor = ThemeColors.Accent;
-            registerButton.ForeColor = ThemeColors.ControlForeground;
-            registerButton.FlatStyle = FlatStyle.Flat;
-            registerButton.FlatAppearance.BorderColor = ThemeColors.Accent;
+        Panel buttonPanel = new Panel { Height = 30, Dock = DockStyle.Bottom };
+        buttonPanel.Controls.Add(loginButton);
+        buttonPanel.Controls.Add(registerButton);
 
-            this.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+        loginButton.Location = new System.Drawing.Point(265, 0);
+        registerButton.Location = new System.Drawing.Point(365, 0);
 
-            loginButton.MouseEnter += (s, e) => loginButton.BackColor = InventoryManagementSystem.ThemeColors.ButtonHover;
-            loginButton.MouseLeave += (s, e) => loginButton.BackColor = InventoryManagementSystem.ThemeColors.Accent;
+        container.Controls.Add(usernameLabel);
+        container.Controls.Add(usernameTextBox);
+        container.Controls.Add(passwordLabel);
+        container.Controls.Add(passwordTextBox);
+        container.Controls.Add(buttonPanel);
 
-            registerButton.MouseEnter += (s, e) => registerButton.BackColor = InventoryManagementSystem.ThemeColors.ButtonHover;
-            registerButton.MouseLeave += (s, e) => registerButton.BackColor = InventoryManagementSystem.ThemeColors.Accent;
-
-            Controls.Add(new Label { Text = "Username:", Location = new System.Drawing.Point(50, 10), ForeColor = System.Drawing.Color.WhiteSmoke });
-            Controls.Add(usernameTextBox);
-            Controls.Add(new Label { Text = "Password:", Location = new System.Drawing.Point(50, 50), ForeColor = System.Drawing.Color.WhiteSmoke });
-            Controls.Add(passwordTextBox);
-            Controls.Add(loginButton);
-            Controls.Add(registerButton);
-        }
-
+        container.Padding = new Padding(40);
+        usernameTextBox.Margin = new Padding(0, 5, 0, 15);
+        passwordTextBox.Margin = new Padding(0, 5, 0, 25);
         
+
+        this.Paint += (s, e) =>
+        {
+            e.Graphics.DrawRectangle(new System.Drawing.Pen(ThemeColors.Accent, 1), this.ClientRectangle);
+        };
+
+        usernameTextBox.BackColor = ThemeColors.ControlBackground;
+        usernameTextBox.ForeColor = ThemeColors.ControlForeground;
+        passwordTextBox.BackColor = ThemeColors.ControlBackground;
+        passwordTextBox.ForeColor = ThemeColors.ControlForeground;
+
+        loginButton.BackColor = ThemeColors.Accent;
+        loginButton.ForeColor = ThemeColors.ControlForeground;
+        loginButton.FlatStyle = FlatStyle.Flat;
+        loginButton.FlatAppearance.BorderColor = ThemeColors.Accent;
+
+        registerButton.BackColor = ThemeColors.Accent;
+        registerButton.ForeColor = ThemeColors.ControlForeground;
+        registerButton.FlatStyle = FlatStyle.Flat;
+        registerButton.FlatAppearance.BorderColor = ThemeColors.Accent;
+
+        this.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+
+        loginButton.MouseEnter += (s, e) => loginButton.BackColor = ThemeColors.ButtonHover;
+        loginButton.MouseLeave += (s, e) => loginButton.BackColor = ThemeColors.Accent;
+
+        registerButton.MouseEnter += (s, e) => registerButton.BackColor = ThemeColors.ButtonHover;
+        registerButton.MouseLeave += (s, e) => registerButton.BackColor = ThemeColors.Accent;
+
+        loginButton.Click += LoginButton_Click;
+        registerButton.Click += RegisterButton_Click;
+    }
+
+    private string HashPassword(string password)
+    {
+        using (SHA256 sha256Hash = SHA256.Create())
+        {
+            byte[] bytes = sha256Hash.ComputeHash(Encoding.UTF8.GetBytes(password));
+            StringBuilder builder = new StringBuilder();
+            for (int i = 0; i < bytes.Length; i++)
+            {
+                builder.Append(bytes[i].ToString("x2"));
+            }
+            return builder.ToString();
+        }
+    }
 
     private void LoginButton_Click(object? sender, EventArgs e)
     {
@@ -72,26 +107,27 @@ public partial class LoginForm : Form
 
         if (string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(password))
         {
-            MessageBox.Show("Username and password cannot be empty.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            MessageBox.Show("Username and password cannot be empty.", "Login Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             return;
         }
 
         try
         {
+            string hashedPassword = HashPassword(password);
+
             using (var connection = new SqliteConnection("Data Source=inventory.db"))
             {
                 connection.Open();
                 var command = connection.CreateCommand();
-                command.CommandText = "SELECT COUNT(1) FROM Users WHERE Username = $username AND Password = $password";
+                command.CommandText = "SELECT COUNT(1) FROM Users WHERE Username = $username AND PasswordHash = $passwordHash";
                 command.Parameters.AddWithValue("$username", username);
-                command.Parameters.AddWithValue("$password", password); // In a real app, hash the password!
+                command.Parameters.AddWithValue("$passwordHash", hashedPassword);
 
                 var result = command.ExecuteScalar();
 
                 if (result != null && (long)result == 1)
                 {
                     MessageBox.Show("Login successful!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    // Open the main application window here
                     this.Hide();
                     var mainForm = new MainForm();
                     mainForm.ShowDialog();
@@ -99,13 +135,13 @@ public partial class LoginForm : Form
                 }
                 else
                 {
-                    MessageBox.Show("Invalid username or password.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show("Invalid username or password.", "Login Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
         }
         catch (Exception ex)
         {
-            MessageBox.Show($"Login failed: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            MessageBox.Show($"Login failed: {ex.Message}\n\nStack Trace:\n{ex.StackTrace}", "Login Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }
 
