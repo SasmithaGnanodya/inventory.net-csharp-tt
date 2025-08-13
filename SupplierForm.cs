@@ -9,7 +9,7 @@ public class SupplierForm : Form
     public SupplierForm(string title = "Add Supplier")
     {
         Text = title;
-        Size = new System.Drawing.Size(300, 300); // Slightly larger for more fields
+        Size = new System.Drawing.Size(350, 350);
         FormBorderStyle = FormBorderStyle.None;
         StartPosition = FormStartPosition.CenterScreen;
         MaximizeBox = false;
@@ -36,21 +36,24 @@ public class SupplierForm : Form
         saveButton = new Button { Text = "Save", Width = 90, DialogResult = DialogResult.OK };
         cancelButton = new Button { Text = "Cancel", Width = 90, DialogResult = DialogResult.Cancel };
 
-        Panel buttonPanel = new Panel { Height = 30, Dock = DockStyle.Bottom };
+        Panel buttonPanel = new Panel { Height = 30, Dock = DockStyle.None, Location = new System.Drawing.Point(40, 235) };
         buttonPanel.Controls.Add(saveButton);
         buttonPanel.Controls.Add(cancelButton);
 
         saveButton.Location = new System.Drawing.Point(15, 0);
         cancelButton.Location = new System.Drawing.Point(115, 0);
 
-        container.Controls.Add(nameLabel);
-        container.Controls.Add(nameTextBox);
-        container.Controls.Add(contactPersonLabel);
-        container.Controls.Add(contactPersonTextBox);
-        container.Controls.Add(phoneLabel);
-        container.Controls.Add(phoneTextBox);
-        container.Controls.Add(emailLabel);
-        container.Controls.Add(emailTextBox);
+        Panel inputPanel = new Panel { AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, Location = new System.Drawing.Point(10, 15) };
+        inputPanel.Controls.Add(nameLabel);
+        inputPanel.Controls.Add(nameTextBox);
+        inputPanel.Controls.Add(contactPersonLabel);
+        inputPanel.Controls.Add(contactPersonTextBox);
+        inputPanel.Controls.Add(phoneLabel);
+        inputPanel.Controls.Add(phoneTextBox);
+        inputPanel.Controls.Add(emailLabel);
+        inputPanel.Controls.Add(emailTextBox);
+
+        container.Controls.Add(inputPanel);
         container.Controls.Add(buttonPanel);
 
         nameTextBox.Margin = new Padding(0, 5, 0, 15);

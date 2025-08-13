@@ -13,7 +13,7 @@ public class RegistrationForm : Form
     public RegistrationForm()
     {
         Text = "Register";
-        Size = new System.Drawing.Size(300, 200);
+        Size = new System.Drawing.Size(350, 250);
         StartPosition = FormStartPosition.CenterScreen;
         MaximizeBox = false;
 
@@ -32,15 +32,18 @@ public class RegistrationForm : Form
         passwordTextBox = new TextBox { Width = 250, Dock = DockStyle.Top, PasswordChar = '*' };
         registerButton = new Button { Text = "Register", Width = 100, DialogResult = DialogResult.OK };
 
-        Panel buttonPanel = new Panel { Height = 30, Dock = DockStyle.Bottom };
+        Panel buttonPanel = new Panel { Height = 30, Dock = DockStyle.None, Location = new System.Drawing.Point(60, 130) };
         buttonPanel.Controls.Add(registerButton);
 
         registerButton.Location = new System.Drawing.Point(60, 0);
 
-        container.Controls.Add(usernameLabel);
-        container.Controls.Add(usernameTextBox);
-        container.Controls.Add(passwordLabel);
-        container.Controls.Add(passwordTextBox);
+        Panel inputPanel = new Panel { AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, Location = new System.Drawing.Point(10, 20) };
+        inputPanel.Controls.Add(usernameLabel);
+        inputPanel.Controls.Add(usernameTextBox);
+        inputPanel.Controls.Add(passwordLabel);
+        inputPanel.Controls.Add(passwordTextBox);
+
+        container.Controls.Add(inputPanel);
         container.Controls.Add(buttonPanel);
 
         container.Padding = new Padding(40);

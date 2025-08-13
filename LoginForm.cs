@@ -16,7 +16,7 @@ public partial class LoginForm : Form
     public LoginForm()
     {
         Text = "Login";
-        Size = new System.Drawing.Size(300, 250);
+        Size = new System.Drawing.Size(350, 250);
         StartPosition = FormStartPosition.CenterScreen;
         MaximizeBox = false;
 
@@ -36,17 +36,20 @@ public partial class LoginForm : Form
         loginButton = new Button { Text = "Login", Width = 90, DialogResult = DialogResult.OK };
         registerButton = new Button { Text = "Register", Width = 90, DialogResult = DialogResult.Cancel };
 
-        Panel buttonPanel = new Panel { Height = 30, Dock = DockStyle.Bottom };
+        Panel buttonPanel = new Panel { Height = 30, Dock = DockStyle.None, Location = new System.Drawing.Point(40, 130) };
         buttonPanel.Controls.Add(loginButton);
         buttonPanel.Controls.Add(registerButton);
 
         loginButton.Location = new System.Drawing.Point(265, 0);
         registerButton.Location = new System.Drawing.Point(365, 0);
 
-        container.Controls.Add(usernameLabel);
-        container.Controls.Add(usernameTextBox);
-        container.Controls.Add(passwordLabel);
-        container.Controls.Add(passwordTextBox);
+        Panel inputPanel = new Panel { AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, Location = new System.Drawing.Point(10, 20) };
+        inputPanel.Controls.Add(usernameLabel);
+        inputPanel.Controls.Add(usernameTextBox);
+        inputPanel.Controls.Add(passwordLabel);
+        inputPanel.Controls.Add(passwordTextBox);
+
+        container.Controls.Add(inputPanel);
         container.Controls.Add(buttonPanel);
 
         container.Padding = new Padding(40);

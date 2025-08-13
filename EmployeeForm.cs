@@ -8,7 +8,7 @@ public class EmployeeForm : Form
     public EmployeeForm(string title = "Add Employee")
     {
         Text = title;
-        Size = new System.Drawing.Size(300, 250);
+        Size = new System.Drawing.Size(350, 300);
         StartPosition = FormStartPosition.CenterScreen;
         MaximizeBox = false;
 
@@ -30,19 +30,22 @@ public class EmployeeForm : Form
         saveButton = new Button { Text = "Save", Width = 90, DialogResult = DialogResult.OK };
         cancelButton = new Button { Text = "Cancel", Width = 90, DialogResult = DialogResult.Cancel };
 
-        Panel buttonPanel = new Panel { Height = 30, Dock = DockStyle.Bottom };
+        Panel buttonPanel = new Panel { Height = 30, Dock = DockStyle.None, Location = new System.Drawing.Point(40, 185) };
         buttonPanel.Controls.Add(saveButton);
         buttonPanel.Controls.Add(cancelButton);
 
         saveButton.Location = new System.Drawing.Point(15, 0);
         cancelButton.Location = new System.Drawing.Point(115, 0);
 
-        container.Controls.Add(nameLabel);
-        container.Controls.Add(nameTextBox);
-        container.Controls.Add(positionLabel);
-        container.Controls.Add(positionTextBox);
-        container.Controls.Add(salaryLabel);
-        container.Controls.Add(salaryTextBox);
+        Panel inputPanel = new Panel { AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, Location = new System.Drawing.Point(10, 15) };
+        inputPanel.Controls.Add(nameLabel);
+        inputPanel.Controls.Add(nameTextBox);
+        inputPanel.Controls.Add(positionLabel);
+        inputPanel.Controls.Add(positionTextBox);
+        inputPanel.Controls.Add(salaryLabel);
+        inputPanel.Controls.Add(salaryTextBox);
+
+        container.Controls.Add(inputPanel);
         container.Controls.Add(buttonPanel);
 
         container.Padding = new Padding(40);
