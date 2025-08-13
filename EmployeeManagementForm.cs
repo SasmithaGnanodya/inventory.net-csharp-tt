@@ -15,6 +15,11 @@ public class EmployeeManagementForm : Form
         Size = new System.Drawing.Size(600, 400);
         StartPosition = FormStartPosition.CenterScreen;
 
+        this.BackColor = InventoryManagementSystem.ThemeColors.Background;
+        this.ForeColor = InventoryManagementSystem.ThemeColors.Foreground;
+
+        this.FormBorderStyle = FormBorderStyle.FixedDialog;
+
         dataGridView = new DataGridView { Dock = DockStyle.Top, Height = 300 };
         addButton = new Button { Text = "Add", Location = new System.Drawing.Point(10, 320) };
         updateButton = new Button { Text = "Update", Location = new System.Drawing.Point(100, 320) };
@@ -24,6 +29,50 @@ public class EmployeeManagementForm : Form
         updateButton.Click += UpdateButton_Click;
         deleteButton.Click += DeleteButton_Click;
 
+        // Improve DataGridView style
+        dataGridView.BorderStyle = BorderStyle.None;
+        dataGridView.GridColor = InventoryManagementSystem.ThemeColors.ControlBackground;
+        dataGridView.DefaultCellStyle.SelectionBackColor = InventoryManagementSystem.ThemeColors.Accent;
+        dataGridView.DefaultCellStyle.SelectionForeColor = InventoryManagementSystem.ThemeColors.ControlForeground;
+        dataGridView.ColumnHeadersDefaultCellStyle.BackColor = InventoryManagementSystem.ThemeColors.ControlBackground;
+        dataGridView.ColumnHeadersDefaultCellStyle.ForeColor = InventoryManagementSystem.ThemeColors.ControlForeground;
+        dataGridView.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
+        dataGridView.CellBorderStyle = DataGridViewCellBorderStyle.Single;
+        dataGridView.ColumnHeadersDefaultCellStyle.SelectionBackColor = InventoryManagementSystem.ThemeColors.ControlBackground;
+        dataGridView.ColumnHeadersDefaultCellStyle.SelectionForeColor = InventoryManagementSystem.ThemeColors.ControlForeground;
+        dataGridView.RowHeadersDefaultCellStyle.BackColor = InventoryManagementSystem.ThemeColors.ControlBackground;
+        dataGridView.RowHeadersDefaultCellStyle.ForeColor = InventoryManagementSystem.ThemeColors.ControlForeground;
+        dataGridView.RowHeadersDefaultCellStyle.SelectionBackColor = InventoryManagementSystem.ThemeColors.ControlBackground;
+        dataGridView.RowHeadersDefaultCellStyle.SelectionForeColor = InventoryManagementSystem.ThemeColors.ControlForeground;
+        dataGridView.AlternatingRowsDefaultCellStyle.BackColor = InventoryManagementSystem.ThemeColors.ControlBackground;
+        dataGridView.AlternatingRowsDefaultCellStyle.ForeColor = InventoryManagementSystem.ThemeColors.ControlForeground;
+
+        addButton.BackColor = InventoryManagementSystem.ThemeColors.Accent;
+        addButton.ForeColor = InventoryManagementSystem.ThemeColors.ControlForeground;
+        addButton.FlatStyle = FlatStyle.Flat;
+        addButton.FlatAppearance.BorderColor = InventoryManagementSystem.ThemeColors.Accent;
+
+        updateButton.BackColor = InventoryManagementSystem.ThemeColors.Accent;
+        updateButton.ForeColor = InventoryManagementSystem.ThemeColors.ControlForeground;
+        updateButton.FlatStyle = FlatStyle.Flat;
+        updateButton.FlatAppearance.BorderColor = InventoryManagementSystem.ThemeColors.Accent;
+
+        deleteButton.BackColor = InventoryManagementSystem.ThemeColors.Accent;
+        deleteButton.ForeColor = InventoryManagementSystem.ThemeColors.ControlForeground;
+        deleteButton.FlatStyle = FlatStyle.Flat;
+        deleteButton.FlatAppearance.BorderColor = InventoryManagementSystem.ThemeColors.Accent;
+
+        this.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+
+        addButton.MouseEnter += (s, e) => addButton.BackColor = InventoryManagementSystem.ThemeColors.ButtonHover;
+        addButton.MouseLeave += (s, e) => addButton.BackColor = InventoryManagementSystem.ThemeColors.Accent;
+
+        updateButton.MouseEnter += (s, e) => updateButton.BackColor = InventoryManagementSystem.ThemeColors.ButtonHover;
+        updateButton.MouseLeave += (s, e) => updateButton.BackColor = InventoryManagementSystem.ThemeColors.Accent;
+
+        deleteButton.MouseEnter += (s, e) => deleteButton.BackColor = InventoryManagementSystem.ThemeColors.ButtonHover;
+        deleteButton.MouseLeave += (s, e) => deleteButton.BackColor = InventoryManagementSystem.ThemeColors.Accent;
+
         Controls.Add(dataGridView);
         Controls.Add(addButton);
         Controls.Add(updateButton);
@@ -31,6 +80,8 @@ public class EmployeeManagementForm : Form
 
         LoadEmployees();
     }
+
+    
 
     private void LoadEmployees()
     {
