@@ -1,4 +1,3 @@
-
 using System;
 using System.Windows.Forms;
 using Microsoft.Data.Sqlite;
@@ -21,15 +20,14 @@ public class InventoryManagementForm : Form
         this.FormBorderStyle = FormBorderStyle.FixedDialog;
 
         dataGridView = new DataGridView { Dock = DockStyle.Top, Height = 300 };
-        addButton = new Button { Text = "Add", Location = new System.Drawing.Point(10, 320) };
-        updateButton = new Button { Text = "Update", Location = new System.Drawing.Point(100, 320) };
-        deleteButton = new Button { Text = "Delete", Location = new System.Drawing.Point(190, 320) };
+        addButton = new Button { Text = "Add", Location = new System.Drawing.Point(178, 320) };
+        updateButton = new Button { Text = "Update", Location = new System.Drawing.Point(263, 320) };
+        deleteButton = new Button { Text = "Delete", Location = new System.Drawing.Point(348, 320) };
 
         addButton.Click += AddButton_Click;
         updateButton.Click += UpdateButton_Click;
         deleteButton.Click += DeleteButton_Click;
 
-        // Improve DataGridView style
         dataGridView.BorderStyle = BorderStyle.None;
         dataGridView.GridColor = InventoryManagementSystem.ThemeColors.ControlBackground;
         dataGridView.DefaultCellStyle.SelectionBackColor = InventoryManagementSystem.ThemeColors.Accent;
@@ -81,8 +79,6 @@ public class InventoryManagementForm : Form
         LoadProducts();
     }
 
-    
-
     private void LoadProducts()
     {
         try
@@ -91,7 +87,7 @@ public class InventoryManagementForm : Form
             {
                 connection.Open();
                 var command = connection.CreateCommand();
-                command.CommandText = "SELECT * FROM Products";
+                command.CommandText = "SELECT Id, Name, Quantity, Price FROM Products";
                 using (var reader = command.ExecuteReader())
                 {
                     var table = new DataTable();
@@ -102,7 +98,7 @@ public class InventoryManagementForm : Form
         }
         catch (Exception ex)
         {
-            MessageBox.Show($"Failed to load products: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            MessageBox.Show($"Failed to load products: {ex.Message}\n\nStack Trace:\n{ex.StackTrace}", "Error Loading Products", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }
 
@@ -128,7 +124,7 @@ public class InventoryManagementForm : Form
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show($"Failed to add product: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show($"Failed to add product: {ex.Message}\n\nStack Trace:\n{ex.StackTrace}", "Error Adding Product", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
         }
@@ -139,6 +135,11 @@ public class InventoryManagementForm : Form
         if (dataGridView.SelectedRows.Count > 0)
         {
             var selectedRow = dataGridView.SelectedRows[0];
+            if (selectedRow.Cells["Id"].Value == DBNull.Value || selectedRow.Cells["Id"].Value == null)
+            {
+                MessageBox.Show("Selected row does not have a valid ID.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
             int productId = Convert.ToInt32(selectedRow.Cells["Id"].Value);
 
             using (var form = new ProductForm("Edit Product"))
@@ -166,7 +167,7 @@ public class InventoryManagementForm : Form
                     }
                     catch (Exception ex)
                     {
-                        MessageBox.Show($"Failed to update product: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        MessageBox.Show($"Failed to update product: {ex.Message}\n\nStack Trace:\n{ex.StackTrace}", "Error Updating Product", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     }
                 }
             }
@@ -185,6 +186,11 @@ public class InventoryManagementForm : Form
             {
                 try
                 {
+                    if (dataGridView.SelectedRows[0].Cells["Id"].Value == DBNull.Value || dataGridView.SelectedRows[0].Cells["Id"].Value == null)
+                    {
+                        MessageBox.Show("Selected row does not have a valid ID.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        return;
+                    }
                     int productId = Convert.ToInt32(dataGridView.SelectedRows[0].Cells["Id"].Value);
                     using (var connection = new SqliteConnection("Data Source=inventory.db"))
                     {
@@ -198,7 +204,7 @@ public class InventoryManagementForm : Form
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show($"Failed to delete product: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show($"Failed to delete product: {ex.Message}\n\nStack Trace:\n{ex.StackTrace}", "Error Deleting Product", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
         }

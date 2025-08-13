@@ -1,4 +1,3 @@
-
 using System;
 using System.Windows.Forms;
 using Microsoft.Data.Sqlite;
@@ -21,15 +20,14 @@ public class CustomerManagementForm : Form
         this.FormBorderStyle = FormBorderStyle.FixedDialog;
 
         dataGridView = new DataGridView { Dock = DockStyle.Top, Height = 300 };
-        addButton = new Button { Text = "Add", Location = new System.Drawing.Point(10, 320) };
-        updateButton = new Button { Text = "Update", Location = new System.Drawing.Point(100, 320) };
-        deleteButton = new Button { Text = "Delete", Location = new System.Drawing.Point(190, 320) };
+        addButton = new Button { Text = "Add", Location = new System.Drawing.Point(178, 320) };
+        updateButton = new Button { Text = "Update", Location = new System.Drawing.Point(263, 320) };
+        deleteButton = new Button { Text = "Delete", Location = new System.Drawing.Point(348, 320) };
 
         addButton.Click += AddButton_Click;
         updateButton.Click += UpdateButton_Click;
         deleteButton.Click += DeleteButton_Click;
 
-        // Improve DataGridView style
         dataGridView.BorderStyle = BorderStyle.None;
         dataGridView.GridColor = InventoryManagementSystem.ThemeColors.ControlBackground;
         dataGridView.DefaultCellStyle.SelectionBackColor = InventoryManagementSystem.ThemeColors.Accent;
@@ -81,8 +79,6 @@ public class CustomerManagementForm : Form
         LoadCustomers();
     }
 
-    
-
     private void LoadCustomers()
     {
         try
@@ -91,7 +87,7 @@ public class CustomerManagementForm : Form
             {
                 connection.Open();
                 var command = connection.CreateCommand();
-                command.CommandText = "SELECT * FROM Customers";
+                command.CommandText = "SELECT Id, Name, Email, Phone FROM Customers";
                 using (var reader = command.ExecuteReader())
                 {
                     var table = new DataTable();
@@ -102,7 +98,7 @@ public class CustomerManagementForm : Form
         }
         catch (Exception ex)
         {
-            MessageBox.Show($"Failed to load customers: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            MessageBox.Show($"Failed to load customers: {ex.Message}\n\nStack Trace:\n{ex.StackTrace}", "Error Loading Customers", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }
 
@@ -128,7 +124,7 @@ public class CustomerManagementForm : Form
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show($"Failed to add customer: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show($"Failed to add customer: {ex.Message}\n\nStack Trace:\n{ex.StackTrace}", "Error Adding Customer", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
         }
@@ -139,6 +135,12 @@ public class CustomerManagementForm : Form
         if (dataGridView.SelectedRows.Count > 0)
         {
             var selectedRow = dataGridView.SelectedRows[0];
+            // Ensure the 'Id' column exists and contains valid integer data
+            if (selectedRow.Cells["Id"].Value == DBNull.Value || selectedRow.Cells["Id"].Value == null)
+            {
+                MessageBox.Show("Selected row does not have a valid ID.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
             int customerId = Convert.ToInt32(selectedRow.Cells["Id"].Value);
 
             using (var form = new CustomerForm("Edit Customer"))
@@ -166,7 +168,7 @@ public class CustomerManagementForm : Form
                     }
                     catch (Exception ex)
                     {
-                        MessageBox.Show($"Failed to update customer: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        MessageBox.Show($"Failed to update customer: {ex.Message}\n\nStack Trace:\n{ex.StackTrace}", "Error Updating Customer", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     }
                 }
             }
@@ -185,6 +187,12 @@ public class CustomerManagementForm : Form
             {
                 try
                 {
+                    // Ensure the 'Id' column exists and contains valid integer data
+                    if (dataGridView.SelectedRows[0].Cells["Id"].Value == DBNull.Value || dataGridView.SelectedRows[0].Cells["Id"].Value == null)
+                    {
+                        MessageBox.Show("Selected row does not have a valid ID.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        return;
+                    }
                     int customerId = Convert.ToInt32(dataGridView.SelectedRows[0].Cells["Id"].Value);
                     using (var connection = new SqliteConnection("Data Source=inventory.db"))
                     {
@@ -198,7 +206,7 @@ public class CustomerManagementForm : Form
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show($"Failed to delete customer: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show($"Failed to delete customer: {ex.Message}\n\nStack Trace:\n{ex.StackTrace}", "Error Deleting Customer", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
         }

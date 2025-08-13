@@ -1,4 +1,3 @@
-
 using System;
 using System.Windows.Forms;
 using Microsoft.Data.Sqlite;
@@ -21,15 +20,14 @@ public class EmployeeManagementForm : Form
         this.FormBorderStyle = FormBorderStyle.FixedDialog;
 
         dataGridView = new DataGridView { Dock = DockStyle.Top, Height = 300 };
-        addButton = new Button { Text = "Add", Location = new System.Drawing.Point(10, 320) };
-        updateButton = new Button { Text = "Update", Location = new System.Drawing.Point(100, 320) };
-        deleteButton = new Button { Text = "Delete", Location = new System.Drawing.Point(190, 320) };
+        addButton = new Button { Text = "Add", Location = new System.Drawing.Point(178, 320) };
+        updateButton = new Button { Text = "Update", Location = new System.Drawing.Point(263, 320) };
+        deleteButton = new Button { Text = "Delete", Location = new System.Drawing.Point(348, 320) };
 
         addButton.Click += AddButton_Click;
         updateButton.Click += UpdateButton_Click;
         deleteButton.Click += DeleteButton_Click;
 
-        // Improve DataGridView style
         dataGridView.BorderStyle = BorderStyle.None;
         dataGridView.GridColor = InventoryManagementSystem.ThemeColors.ControlBackground;
         dataGridView.DefaultCellStyle.SelectionBackColor = InventoryManagementSystem.ThemeColors.Accent;
@@ -81,8 +79,6 @@ public class EmployeeManagementForm : Form
         LoadEmployees();
     }
 
-    
-
     private void LoadEmployees()
     {
         try
@@ -91,7 +87,7 @@ public class EmployeeManagementForm : Form
             {
                 connection.Open();
                 var command = connection.CreateCommand();
-                command.CommandText = "SELECT * FROM Employees";
+                command.CommandText = "SELECT Id, Name, Position, Salary FROM Employees";
                 using (var reader = command.ExecuteReader())
                 {
                     var table = new DataTable();
@@ -102,7 +98,7 @@ public class EmployeeManagementForm : Form
         }
         catch (Exception ex)
         {
-            MessageBox.Show($"Failed to load employees: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            MessageBox.Show($"Failed to load employees: {ex.Message}\n\nStack Trace:\n{ex.StackTrace}", "Error Loading Employees", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }
 
@@ -128,7 +124,7 @@ public class EmployeeManagementForm : Form
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show($"Failed to add employee: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show($"Failed to add employee: {ex.Message}\n\nStack Trace:\n{ex.StackTrace}", "Error Adding Employee", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
         }
@@ -139,6 +135,11 @@ public class EmployeeManagementForm : Form
         if (dataGridView.SelectedRows.Count > 0)
         {
             var selectedRow = dataGridView.SelectedRows[0];
+            if (selectedRow.Cells["Id"].Value == DBNull.Value || selectedRow.Cells["Id"].Value == null)
+            {
+                MessageBox.Show("Selected row does not have a valid ID.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
             int employeeId = Convert.ToInt32(selectedRow.Cells["Id"].Value);
 
             using (var form = new EmployeeForm("Edit Employee"))
@@ -166,7 +167,7 @@ public class EmployeeManagementForm : Form
                     }
                     catch (Exception ex)
                     {
-                        MessageBox.Show($"Failed to update employee: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        MessageBox.Show($"Failed to update employee: {ex.Message}\n\nStack Trace:\n{ex.StackTrace}", "Error Updating Employee", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     }
                 }
             }
@@ -185,6 +186,11 @@ public class EmployeeManagementForm : Form
             {
                 try
                 {
+                    if (dataGridView.SelectedRows[0].Cells["Id"].Value == DBNull.Value || dataGridView.SelectedRows[0].Cells["Id"].Value == null)
+                    {
+                        MessageBox.Show("Selected row does not have a valid ID.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        return;
+                    }
                     int employeeId = Convert.ToInt32(dataGridView.SelectedRows[0].Cells["Id"].Value);
                     using (var connection = new SqliteConnection("Data Source=inventory.db"))
                     {
@@ -198,7 +204,7 @@ public class EmployeeManagementForm : Form
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show($"Failed to delete employee: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show($"Failed to delete employee: {ex.Message}\n\nStack Trace:\n{ex.StackTrace}", "Error Deleting Employee", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
         }

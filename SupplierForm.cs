@@ -22,48 +22,41 @@ public class SupplierForm : Form
         Panel container = new Panel { Dock = DockStyle.Fill };
         Controls.Add(container);
 
-        Label nameLabel = new Label { Text = "Name:", Width = 200, Dock = DockStyle.Top, TextAlign = System.Drawing.ContentAlignment.MiddleLeft };
-        nameTextBox = new TextBox { Width = 200, Dock = DockStyle.Top };
-        Label contactPersonLabel = new Label { Text = "Contact Person:", Width = 200, Dock = DockStyle.Top, TextAlign = System.Drawing.ContentAlignment.MiddleLeft };
-        contactPersonTextBox = new TextBox { Width = 200, Dock = DockStyle.Top };
-        Label phoneLabel = new Label { Text = "Phone:", Width = 200, Dock = DockStyle.Top, TextAlign = System.Drawing.ContentAlignment.MiddleLeft };
-        phoneTextBox = new TextBox { Width = 200, Dock = DockStyle.Top };
-        Label emailLabel = new Label { Text = "Email:", Width = 200, Dock = DockStyle.Top, TextAlign = System.Drawing.ContentAlignment.MiddleLeft };
-        emailTextBox = new TextBox { Width = 200, Dock = DockStyle.Top };
+        container.Padding = new Padding(40);
 
-        saveButton = new Button { Text = "Save", Width = 90, Dock = DockStyle.Left, DialogResult = DialogResult.OK };
-        cancelButton = new Button { Text = "Cancel", Width = 90, Dock = DockStyle.Right, DialogResult = DialogResult.Cancel };
+        Label nameLabel = new Label { Text = "Name:", Width = 250, Dock = DockStyle.Top, TextAlign = System.Drawing.ContentAlignment.MiddleLeft };
+        nameTextBox = new TextBox { Width = 250, Dock = DockStyle.Top };
+        Label contactPersonLabel = new Label { Text = "Contact Person:", Width = 250, Dock = DockStyle.Top, TextAlign = System.Drawing.ContentAlignment.MiddleLeft };
+        contactPersonTextBox = new TextBox { Width = 250, Dock = DockStyle.Top };
+        Label phoneLabel = new Label { Text = "Phone:", Width = 250, Dock = DockStyle.Top, TextAlign = System.Drawing.ContentAlignment.MiddleLeft };
+        phoneTextBox = new TextBox { Width = 250, Dock = DockStyle.Top };
+        Label emailLabel = new Label { Text = "Email:", Width = 250, Dock = DockStyle.Top, TextAlign = System.Drawing.ContentAlignment.MiddleLeft };
+        emailTextBox = new TextBox { Width = 250, Dock = DockStyle.Top };
 
-        Panel buttonPanel = new Panel { Width = 200, Height = 30, Dock = DockStyle.Top };
+        saveButton = new Button { Text = "Save", Width = 90, DialogResult = DialogResult.OK };
+        cancelButton = new Button { Text = "Cancel", Width = 90, DialogResult = DialogResult.Cancel };
+
+        Panel buttonPanel = new Panel { Height = 30, Dock = DockStyle.Bottom };
         buttonPanel.Controls.Add(saveButton);
         buttonPanel.Controls.Add(cancelButton);
 
-        container.Controls.Add(buttonPanel);
-        container.Controls.Add(emailTextBox);
-        container.Controls.Add(emailLabel);
-        container.Controls.Add(phoneTextBox);
-        container.Controls.Add(phoneLabel);
-        container.Controls.Add(contactPersonTextBox);
-        container.Controls.Add(contactPersonLabel);
-        container.Controls.Add(nameTextBox);
+        saveButton.Location = new System.Drawing.Point(15, 0);
+        cancelButton.Location = new System.Drawing.Point(115, 0);
+
         container.Controls.Add(nameLabel);
+        container.Controls.Add(nameTextBox);
+        container.Controls.Add(contactPersonLabel);
+        container.Controls.Add(contactPersonTextBox);
+        container.Controls.Add(phoneLabel);
+        container.Controls.Add(phoneTextBox);
+        container.Controls.Add(emailLabel);
+        container.Controls.Add(emailTextBox);
+        container.Controls.Add(buttonPanel);
 
-        // Center the controls in the panel
-        int controlCount = 9; // 4 labels, 4 textboxes, 1 button panel
-        int controlHeight = 30;
-        int controlSpacing = 10;
-        int totalControlHeight = (controlCount * controlHeight) + ((controlCount - 1) * controlSpacing);
-        int topPadding = (container.Height - totalControlHeight) / 2;
-
-        nameLabel.Margin = new Padding(0, topPadding, 0, 0);
-        nameTextBox.Margin = new Padding(0, 0, 0, controlSpacing);
-        contactPersonLabel.Margin = new Padding(0, 0, 0, 0);
-        contactPersonTextBox.Margin = new Padding(0, 0, 0, controlSpacing);
-        phoneLabel.Margin = new Padding(0, 0, 0, 0);
-        phoneTextBox.Margin = new Padding(0, 0, 0, controlSpacing);
-        emailLabel.Margin = new Padding(0, 0, 0, 0);
-        emailTextBox.Margin = new Padding(0, 0, 0, controlSpacing);
-        buttonPanel.Margin = new Padding(0, 0, 0, 0);
+        nameTextBox.Margin = new Padding(0, 5, 0, 15);
+        contactPersonTextBox.Margin = new Padding(0, 5, 0, 15);
+        phoneTextBox.Margin = new Padding(0, 5, 0, 15);
+        emailTextBox.Margin = new Padding(0, 5, 0, 25);
 
         this.Paint += (s, e) =>
         {

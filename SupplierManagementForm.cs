@@ -21,9 +21,9 @@ public class SupplierManagementForm : Form
         this.FormBorderStyle = FormBorderStyle.FixedDialog;
 
         dataGridView = new DataGridView { Dock = DockStyle.Top, Height = 300 };
-        addButton = new Button { Text = "Add", Location = new System.Drawing.Point(10, 320) };
-        updateButton = new Button { Text = "Update", Location = new System.Drawing.Point(100, 320) };
-        deleteButton = new Button { Text = "Delete", Location = new System.Drawing.Point(190, 320) };
+        addButton = new Button { Text = "Add", Location = new System.Drawing.Point(178, 320) };
+        updateButton = new Button { Text = "Update", Location = new System.Drawing.Point(263, 320) };
+        deleteButton = new Button { Text = "Delete", Location = new System.Drawing.Point(348, 320) };
 
         addButton.Click += AddButton_Click;
         updateButton.Click += UpdateButton_Click;
